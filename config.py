@@ -1,0 +1,25 @@
+WIDTH = 400
+HEIGHT = 600
+FPS = 60
+TITLE = "Flappy Bird"
+
+# Bird
+BIRD_X = 80
+BIRD_RADIUS = 17
+GRAVITY = 0.5
+JUMP_STRENGTH = -10
+MAX_FALL_SPEED = 12
+
+# Pipes
+PIPE_WIDTH = 70
+PIPE_GAP = 160
+PIPE_SPEED = 3
+PIPE_INTERVAL = 1500  # milliseconds between pipes
+
+# Colors
+SKY = (135, 206, 235)
+BIRD_COLOR = (255, 220, 0)
+PIPE_COLOR = (34, 177, 76)
+PIPE_BORDER = (0, 100, 0)
+WHITE = (255, 255, 255)
+BLACK = (0, 0, 0)
