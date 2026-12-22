@@ -2,6 +2,7 @@ import pygame
 from config import WIDTH, HEIGHT, FPS, TITLE, PIPE_INTERVAL
 from core.bird import Bird
 from core.pipe import Pipe
+from core.storage import load_best_score, save_best_score
 from ui.renderer import Renderer
 
 class Game:
@@ -11,6 +12,7 @@ class Game:
         pygame.display.set_caption(TITLE)
         self.clock = pygame.time.Clock()       # controls FPS
         self.renderer = Renderer(self.screen)  # drawing only
+        self.best_score = load_best_score()  # load saved best, or 0 first time        
         self.reset()
 
     def reset(self):
@@ -27,7 +29,7 @@ class Game:
             running = self._handle_events()
             if self.started and not self.game_over:
                 self._update()       # only move things if playing
-            self.renderer.draw(self.bird, self.pipes, self.score, self.game_over, self.started)
+            self.renderer.draw(self.bird, self.pipes, self.score, self.best_score, self.game_over, self.started)
             self.clock.tick(FPS)     # wait so game runs at 60 FPS
         pygame.quit()
 
@@ -66,6 +68,9 @@ class Game:
 
         if self._check_collision():
             self.game_over = True
+            if self.score > self.best_score:  # new record?
+                self.best_score = self.score
+                save_best_score(self.best_score)  # write to file
 
     def _check_collision(self):
         if self.bird.y - self.bird.radius < 0:        # hit ceiling

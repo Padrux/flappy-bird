@@ -7,7 +7,7 @@ class Renderer:
         self.font = pygame.font.SysFont(None, 48)        # big font for score
         self.small_font = pygame.font.SysFont(None, 32)  # small font for messages
 
-    def draw(self, bird, pipes, score, game_over, started):
+    def draw(self, bird, pipes, score, best_score, game_over, started):
         self.screen.fill(SKY)  # paint background first, every frame
 
         # Draw each pipe as two rectangles: top and bottom
@@ -26,6 +26,10 @@ class Renderer:
         # Score centered at top
         score_text = self.font.render(str(score), True, WHITE)
         self.screen.blit(score_text, (WIDTH // 2 - score_text.get_width() // 2, 30))
+        
+        # Best score small at top-left corner
+        best_text = self.small_font.render(f"Best: {best_score}", True, WHITE)
+        self.screen.blit(best_text, (10, 10))
 
         if not started:
             self._draw_center_text("Press SPACE to start", 240)

@@ -10,6 +10,7 @@ Third game in my Pygame learning series, after Snake and Breakout.
 - Don't hit pipes, floor, or ceiling
 - Each pipe passed = 1 point
 - Q: quit anytime
+- Best score is saved automatically in best_score.json
 
 ## How to Run
 ```bash
