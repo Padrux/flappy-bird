@@ -34,8 +34,10 @@ class Game:
     def _handle_events(self):
         for event in pygame.event.get():
             if event.type == pygame.QUIT:      # click X to close
-                return False
-            if event.type == pygame.KEYDOWN:
+                return False            
+            if event.type == pygame.KEYDOWN:                           
+                if event.key == pygame.K_q:  # Q quits anytime
+                    return False                
                 if event.key == pygame.K_SPACE and not self.game_over:
                     self.started = True        # first SPACE starts game
                     self.bird.jump()

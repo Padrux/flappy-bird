@@ -9,6 +9,7 @@ Third game in my Pygame learning series, after Snake and Breakout.
 - Fly through the gap in the pipes
 - Don't hit pipes, floor, or ceiling
 - Each pipe passed = 1 point
+- Q: quit anytime
 
 ## How to Run
 ```bash

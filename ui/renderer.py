@@ -28,10 +28,12 @@ class Renderer:
         self.screen.blit(score_text, (WIDTH // 2 - score_text.get_width() // 2, 30))
 
         if not started:
-            self._draw_center_text("Press SPACE to start", 250)
+            self._draw_center_text("Press SPACE to start", 240)
+            self._draw_center_text("Q to quit", 285)  # show quit key
         if game_over:
-            self._draw_center_text("Game Over", 220)
-            self._draw_center_text("Press R to restart", 280)
+            self._draw_center_text("Game Over", 210)
+            self._draw_center_text("Press R to restart", 265)
+            self._draw_center_text("Q to quit", 310)
 
         pygame.display.flip()  # show everything we just drew
 
